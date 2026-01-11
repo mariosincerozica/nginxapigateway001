@@ -1,0 +1,67 @@
+006 - outros comandos uteis
+**
+Ação	
+Ver se está rodando -->	docker ps
+Parar o container -->	docker compose stop
+Remover tudo -->	docker compose down
+Ver logs -->	docker compose logs -f
+
+Limpar imagens anteriores --> docker image prune -f
+**
+
+005 - entrar no container
+**
+
+docker exec -it nginx-api-gateway-001 bash
+
+**
+
+
+004 - comando para entrar no container
+**
+
+docker exec -it nginx-api-gateway-001 bash
+
+**
+
+
+003 - reexecutar ou parar o container
+**
+
+- reexecutar
+docker restart nginx-api-gateway-001
+
+
+- parar
+docker stop nginx-api-gateway-001
+
+- matar
+docker kill nginx-api-gateway-001
+
+**
+
+
+002 - script usado para criar a imagem do container e executar o docker compose. Se depois houver alguma alteração no container tbm pode reexecutar esse comando
+# O Docker detecta a mudança, para o antigo e sobe o novo automaticamente
+**
+
+docker compose up -d
+
+**
+** comando para ver a imagem criada --> docker images | grep nginx-gateway-001 **
+
+
+
+
+001 - Docker criado pelo docker-compose Inicial
+**
+
+services:
+  meu-nginx:
+    image: nginx:1.27.3
+    container_name: nginx-api-gateway-001
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html
+    restart: always
