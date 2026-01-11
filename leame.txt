@@ -1,3 +1,13 @@
+007 - executar reload no servidor
+**
+
+docker exec nginx-api-gateway-001 nginx -t
+docker exec nginx-api-gateway-001 nginx -s reload
+
+
+**
+
+
 006 - outros comandos uteis
 **
 Ação	

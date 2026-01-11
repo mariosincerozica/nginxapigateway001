@@ -9,3 +9,11 @@ services:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro # Configuração Global
       - ./conf.d:/etc/nginx/conf.d:ro # Configuração de Sites (Pasta inteira)
     restart: always
+    networks:
+      - default
+      - thirdone_net
+
+networks:
+  thirdone_net:
+    external: true
+    name: thirdone_thirdone-net
